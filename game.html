@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>XCTF — Beginner: Client-side Auth</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{font-family:Inter,system-ui,Segoe UI,Arial;margin:0;color:#111}
+    body{display:flex;min-height:100vh;align-items:center;justify-content:center;background:#0f172a}
+    .card{background:#ffffff;max-width:420px;width:92%;padding:22px;border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,.6)}
+    h1{margin:0 0 8px;font-size:20px}
+    p.hint{font-size:13px;color:#334155;margin:8px 0 18px}
+    label{display:block;margin-top:10px;font-size:14px;color:#0f172a}
+    input{width:100%;padding:10px;border:1px solid #e2e8f0;border-radius:8px;margin-top:6px;font-size:14px}
+    button{margin-top:14px;width:100%;padding:10px;border-radius:10px;border:0;background:#0ea5a4;color:#fff;font-weight:600}
+    pre#flag{background:#0f172a;color:#7cfc00;padding:12px;border-radius:8px;white-space:pre-wrap;word-break:break-word}
+    .note{font-size:12px;color:#7b8794;margin-top:10px}
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <h1>XCTF — Beginner: Client-side Auth</h1>
+    <p class="hint">This is a deliberately insecure challenge. Hint: check page source or the developer console.</p>
+
+    <form id="loginForm" onsubmit="return false;">
+      <label for="user">Username</label>
+      <input id="user" autocomplete="off" placeholder="any username" />
+
+      <label for="pass">Password</label>
+      <input id="pass" type="password" autocomplete="off" placeholder="try to guess or inspect" />
+
+      <button id="loginBtn">Login</button>
+    </form>
+
+    <div id="result" style="display:none;margin-top:14px">
+      <h2>Dashboard</h2>
+      <p>Welcome! You found the dashboard — here's your reward:</p>
+      <pre id="flag">XCTF{You_By_pass3d_me}</pre>
+    </div>
+
+    <p class="note">
+      Note: This page stores the password in client-side JavaScript. It's intentionally insecure for learning purposes only.
+    </p>
+  </div>
+
+  <script>
+    /**************************************************************************
+     * INTENTIONAL VULNERABILITY: Client-side password stored plainly below.
+     * This is done on purpose for a beginner CTF. Do NOT use this pattern
+     * in production.
+     *
+     * Extra hint: open Developer Tools → Sources or View Page Source to find it.
+     **************************************************************************/
+
+    // The "real" password is stored here (visible in source).
+    const CORRECT_PASSWORD = "letmein123";
+
+    // Extra, intentionally left-as-comment backup password (easy bypass).
+    // backupPassword = "admin_override"  <-- find this in source/comments
+
+    // Another intentional bypass: change this in the console to true to skip auth.
+    // Example: window.FORCE_LOGIN = true
+    window.FORCE_LOGIN = false;
+
+    const loginBtn = document.getElementById("loginBtn");
+    const userInput = document.getElementById("user");
+    const passInput = document.getElementById("pass");
+    const result = document.getElementById("result");
+
+    loginBtn.addEventListener("click", () => {
+      const u = userInput.value.trim();
+      const p = passInput.value;
+
+      // Very simple check — intentionally insecure
+      if (window.FORCE_LOGIN === true || p === CORRECT_PASSWORD && u === "admin") {
+        // Show flag/dashboard
+        document.getElementById("loginForm").style.display = "none";
+        result.style.display = "block";
+        return;
+      }
+
+      // Friendly failure message (for beginners)
+      passInput.value = "";
+      passInput.placeholder = "incorrect — try inspecting the page!";
+      passInput.focus();
+    });
+
+    // Small helper: let users press Enter to submit
+    passInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") loginBtn.click();
+    });
+
+    /**************************************************************************
+     * Deployment note for the challenge author:
+     * - Distribute this single file in a ZIP or host locally.
+     * - Tell participants: "This is intentionally insecure. Check source & console."
+     * - Optional extra challenge: ask them to change window.FORCE_LOGIN to true
+     *   via the console to bypass auth, or find CORRECT_PASSWORD in the source.
+     **************************************************************************/
+  </script>
+</body>
+</html>
