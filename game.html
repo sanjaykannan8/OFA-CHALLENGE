@@ -35,7 +35,7 @@
     <div id="result" style="display:none;margin-top:14px">
       <h2>Dashboard</h2>
       <p>Welcome! You found the dashboard — here's your reward:</p>
-      <pre id="flag">XCTF{You_By_pass3d_me}</pre>
+      <pre id="flag">KSCTF{Aarambik4lam4_da_b0y5_and_Girl5}</pre>
     </div>
 
     <p class="note">
@@ -44,22 +44,7 @@
   </div>
 
   <script>
-    /**************************************************************************
-     * INTENTIONAL VULNERABILITY: Client-side password stored plainly below.
-     * This is done on purpose for a beginner CTF. Do NOT use this pattern
-     * in production.
-     *
-     * Extra hint: open Developer Tools → Sources or View Page Source to find it.
-     **************************************************************************/
-
-    // The "real" password is stored here (visible in source).
     const CORRECT_PASSWORD = "letmein123";
-
-    // Extra, intentionally left-as-comment backup password (easy bypass).
-    // backupPassword = "admin_override"  <-- find this in source/comments
-
-    // Another intentional bypass: change this in the console to true to skip auth.
-    // Example: window.FORCE_LOGIN = true
     window.FORCE_LOGIN = false;
 
     const loginBtn = document.getElementById("loginBtn");
@@ -70,33 +55,20 @@
     loginBtn.addEventListener("click", () => {
       const u = userInput.value.trim();
       const p = passInput.value;
-
-      // Very simple check — intentionally insecure
       if (window.FORCE_LOGIN === true || p === CORRECT_PASSWORD && u === "admin") {
-        // Show flag/dashboard
         document.getElementById("loginForm").style.display = "none";
         result.style.display = "block";
         return;
       }
-
-      // Friendly failure message (for beginners)
       passInput.value = "";
       passInput.placeholder = "incorrect — try inspecting the page!";
       passInput.focus();
     });
-
-    // Small helper: let users press Enter to submit
     passInput.addEventListener("keydown", (e) => {
       if (e.key === "Enter") loginBtn.click();
     });
 
-    /**************************************************************************
-     * Deployment note for the challenge author:
-     * - Distribute this single file in a ZIP or host locally.
-     * - Tell participants: "This is intentionally insecure. Check source & console."
-     * - Optional extra challenge: ask them to change window.FORCE_LOGIN to true
-     *   via the console to bypass auth, or find CORRECT_PASSWORD in the source.
-     **************************************************************************/
+
   </script>
 </body>
 </html>
